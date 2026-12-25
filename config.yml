@@ -1,0 +1,36 @@
+# Settings for the order desk.
+orders: data/orders.parquet      # real orders, used for the chase list and the study
+inbox: data/inbox                # made-up portal files, used for intake, dispatch and matching
+
+# How each portal names its columns. Add a block for a new portal; no code change needed.
+portals:
+  portal_a:
+    file: portal_a.csv
+    columns: {po: PO Number, date: PO Date, sku: Item Code, qty: Qty, price: Unit Cost, pin: Ship Pin, deliver_by: Appointment}
+    date_format: "%Y-%m-%d"
+    qty_in: units
+  portal_b:
+    file: portal_b.csv
+    separator: ";"
+    columns: {po: order_id, date: created, sku: seller_sku, qty: quantity, price: cost, pin: pincode, deliver_by: slot_date}
+    date_format: "%d/%m/%Y"
+    qty_in: units
+  distributor:
+    file: distributor.csv
+    columns: {po: Order No, date: Order Date, sku: Product, qty: Cases, price: Rate per unit, pin: PIN, deliver_by: Needed By}
+    date_format: "%d-%b-%Y"
+    qty_in: cases                # turned into units with the case size in products.csv
+
+price_tolerance: 0.01            # an order price may differ from the price list by 1%
+
+chase:
+  calls_a_day: 20
+  least_days_left: 2             # chase at least this many days before the promised date
+
+study:
+  from: 2018-01-01
+  to: 2018-08-15
+  calls: [10, 20, 40, 80]
+  learn_days: 150                # the risk score learns from this many days before each refit
+  refit_every: 14
+  seed: 7
