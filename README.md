@@ -1,5 +1,7 @@
 # Bubble Dispatch
 
+> **Which orders should you chase today?** Sorting by promised date finds 47% more late orders with the same 20 calls.
+
 **Same 20 calls a day, 47% more late orders found in time.** This is an order desk that follows every order from the portal file to the signed delivery proof, and picks which ones to chase each morning.
 
 **[Step into the wash-house](https://harshpaswanpro.github.io/bubble-dispatch/)**
@@ -80,3 +82,5 @@ To add a portal, name its columns in `config.yml`. No code change is needed.
 | `docs/index.html` | the 3D page, one file, no libraries |
 
 Built with AI assistance. Code is under the MIT licence.
+
+**[See all my projects](https://harshpaswanpro.github.io/)** in one room.
